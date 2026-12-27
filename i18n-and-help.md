@@ -15,8 +15,31 @@
 - **Do not hide `translate()` behind custom C++ helper functions or macros.**
   Qt's `lupdate` scans source code syntactically and will miss strings passed
   through wrapper functions.
-- Use `QLocale()` for locale-aware formatting (weekday names, default
-  measurement system, API language parameter when supported).
+- **Keep FreeBSD terms as they are.** Names of systems, programs, commands
+  and file systems are never translated: FreeBSD, ZFS, UFS, ARC, `pkg`,
+  `sysrc`, `bectl`, labwc. Neither are FreeBSD's own terms that have no
+  everyday equivalent and that users find, as is, in the FreeBSD Handbook,
+  man pages and forums — translating them would leave the user unable to
+  search for help. Ordinary concepts that have a natural word in the language
+  are translated.
+
+  | English | pt_BR | Why |
+  |---|---|---|
+  | jail | jail | FreeBSD term, used as is by Brazilian users |
+  | port, ports tree | port, árvore de ports | FreeBSD term |
+  | dataset, pool, snapshot | dataset, pool, snapshot | ZFS terms |
+  | swap | swap | in common use |
+  | boot environment | ambiente de boot | ordinary words describe it |
+  | package | pacote | ordinary word |
+  | file system | sistema de arquivos | ordinary words |
+
+  When a new term comes up, check how the core's
+  `translations/freesbee_pt_BR.ts` already writes it and follow that, so the
+  desktop and every app use the same word.
+- Use `QLocale()` for locale-aware formatting (decimal separator, weekday
+  names, default measurement system, API language parameter when supported):
+  `QLocale().toString(v, 'f', 1)`, never `QString::number(v, 'f', 1)`, so
+  "18.4 GiB" in English is "18,4 GiB" in Portuguese.
 - Always visually inspect translated screenshots (`LANG=pt_BR.UTF-8`):
   Portuguese strings are often 15–30% longer than English and can clip inside
   compact cards if not checked.
@@ -37,6 +60,12 @@ installed:
 4. In `main.cpp`, load `freesbee-<app>_<locale>.qm` via `QTranslator` searching
    the build translations directory first, then the install directory, then
    `QStandardPaths::GenericDataLocation`.
+
+When some sources are built only on one platform (such as a FreeBSD backend
+and a Linux development backend), list them all in `qt_add_lupdate(... SOURCES
+...)` as well: `lupdate` only reads the sources of the targets being built, so
+refreshing on the other platform would delete those strings and their
+translations.
 
 Refresh `.ts` files whenever source strings change:
 
