@@ -93,7 +93,9 @@ cohesive:
 - **About dialog:** every app should provide an `AboutDialog` (accessible from
   **Help → About \<App\>** and, when useful, a discreet info button) showing:
   the 64×64 app icon, app name, `v<version>` badge, one-line description,
-  copyright, license (`BSD-2-Clause`), main technologies/data credits, a
+  copyright, license (`BSD-2-Clause`), main technologies/data credits (with
+  the licence of any GPL library the binary links, see
+  [Licensing](architecture.md#licensing)), a
   **GitHub** link button, and **Close**.
 
 ## Writing style

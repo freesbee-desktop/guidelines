@@ -19,6 +19,9 @@ Freesbee app.
       **Security** section from [Security](security.md#reporting-policy),
       word for word.
 - [ ] `LICENSE` (BSD-2-Clause) and `SECURITY.md` are present and accurate.
+- [ ] If the binary links a GPL library, the README's License section, the
+      port's `LICENSE`/`LICENSE_COMB` and the About dialog say so
+      ([Licensing](architecture.md#licensing)).
 - [ ] `.gitignore` excludes `build/` and local `notes/`.
 
 ## Interface, translations, and help

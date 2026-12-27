@@ -56,6 +56,34 @@ maintain across separate repositories.
 Keep personal design explorations and mockups in `notes/` and ignore `notes/`
 in `.gitignore`.
 
+## Licensing
+
+Every official app keeps Freesbee's licence: its own code is
+**BSD-2-Clause**, whatever it links.
+
+- Prefer permissive or LGPL dependencies (Qt is LGPL).
+- Linking a **GPL library** is allowed when nothing else does the job on
+  FreeBSD (for example libmpv, whose FreeBSD package is the GPL build and the
+  only one with OSS audio). Then:
+  - Only **link** it: never copy GPL code into the repository, so the source
+    stays BSD-2-Clause.
+  - Say so in the README's **License** section, word for word apart from the
+    library:
+
+    ```markdown
+    BSD-2-Clause. See [LICENSE](LICENSE).
+
+    The `freesbee-<app>` binary links <library> (GPLv2+), so the program as
+    distributed is covered by the GPL as a whole; the code in this
+    repository stays BSD-2-Clause.
+    ```
+
+  - The port declares both: `LICENSE= BSD2CLAUSE GPLv2+` with
+    `LICENSE_COMB= multi` (both apply, not a choice).
+  - The About dialog credits the library with its licence.
+- The core (`freesbee-desktop/freesbee`) never links a GPL library, so
+  Freesbee itself stays BSD-2-Clause end to end.
+
 ## CMake and Qt 6 conventions
 
 - **Toolchain:** CMake 3.21+, Ninja, C++17 (`CMAKE_CXX_STANDARD_REQUIRED ON`,

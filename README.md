@@ -25,7 +25,8 @@ stay next to their code (for example in `freesbee/docs/`).
 
 ### Building official apps
 - [Architecture & Build](architecture.md) — `Freesbee.UI`, CMake, `qmllint`,
-  AOT QML, `.desktop` files, and standard CLI flags.
+  AOT QML, `.desktop` files, standard CLI flags, and licensing (apps stay
+  BSD-2-Clause, even when they link a GPL library).
 - [Testing, Screenshots & CI](testing-and-ci.md) — CTest, `--demo`,
   `FREESBEE_SCREENSHOT`, `smoke.sh`, and FreeBSD CI.
 - [Release Checklist](release-checklist.md) — quick verification list before
