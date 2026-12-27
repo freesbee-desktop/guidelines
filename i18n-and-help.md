@@ -39,7 +39,10 @@
 - Use `QLocale()` for locale-aware formatting (decimal separator, weekday
   names, default measurement system, API language parameter when supported):
   `QLocale().toString(v, 'f', 1)`, never `QString::number(v, 'f', 1)`, so
-  "18.4 GiB" in English is "18,4 GiB" in Portuguese.
+  "18.4 GiB" in English is "18,4 GiB" in Portuguese. The same goes for sizes,
+  percentages, load averages and anything with a decimal separator. Add a
+  unit test that sets `QLocale::setDefault(QLocale(QLocale::Portuguese,
+  QLocale::Brazil))` and expects the comma, then sets the C locale back.
 - Always visually inspect translated screenshots (`LANG=pt_BR.UTF-8`):
   Portuguese strings are often 15–30% longer than English and can clip inside
   compact cards if not checked.

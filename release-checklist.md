@@ -15,8 +15,9 @@ Freesbee app.
       the core repository, which covers many components, groups its entries
       under headings by area (Desktop, Apps, System, …) instead.
 - [ ] `README.md` is up to date, written in plain direct prose, includes a real
-      `FREESBEE_SCREENSHOT` image in `docs/screenshots/`, and includes the
-      security reporting notice (`security@freesbee.dev`).
+      `FREESBEE_SCREENSHOT` image in `docs/screenshots/`, and has the
+      **Security** section from [Security](security.md#reporting-policy),
+      word for word.
 - [ ] `LICENSE` (BSD-2-Clause) and `SECURITY.md` are present and accurate.
 - [ ] `.gitignore` excludes `build/` and local `notes/`.
 
@@ -30,6 +31,8 @@ Freesbee app.
       `FreesbeeWindow` with `menus`, `appName`, and `helpPage`.
 - [ ] `AboutDialog` shows the app icon, version, description, copyright,
       `BSD-2-Clause`, credits, and GitHub link (`https://`).
+- [ ] Numbers with decimals follow the locale (`QLocale().toString`): the
+      `pt_BR` screenshot shows "4,2 MiB", not "4.2 MiB".
 - [ ] Translations refreshed (`<app>_update_translations`) with zero
       `unfinished` entries in `translations/freesbee-<app>_pt_BR.ts`.
 - [ ] Offline Help pages exist in both `docs/help/en/<app>.md` and

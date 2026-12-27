@@ -47,6 +47,14 @@ that can be run identically on a developer machine and in CI:
    type|failed to load|module .* is not installed`), or a missing PNG.
 5. Create a temporary `XDG_RUNTIME_DIR` with mode `0700` when unset and clean it
    up on exit with `trap`.
+6. Fail when `README.md` or `SECURITY.md` does not give the address for
+   security reports (see [Security](security.md#reporting-policy)):
+
+   ```sh
+   for doc in README.md SECURITY.md; do
+       grep -q 'security@freesbee.dev' "$doc" || { echo "FAIL $doc: no security notice"; exit 1; }
+   done
+   ```
 
 ## README screenshots
 

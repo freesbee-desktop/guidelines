@@ -89,5 +89,16 @@ Every official repository under `freesbee-desktop` must include:
 
 1. A root `SECURITY.md` describing the app's threat model, supported versions,
    and private reporting via **security@freesbee.dev**.
-2. An important notice in `README.md` directing security reports to
-   `security@freesbee.dev` instead of public issues.
+2. A **Security** section in `README.md`, right before **License**, with
+   this notice, word for word, so every repository says the same:
+
+   ```markdown
+   ## Security
+
+   > [!IMPORTANT]
+   > Please do not report security problems in public issues: email
+   > security@freesbee.dev instead. See [SECURITY.md](SECURITY.md).
+   ```
+
+   The smoke test checks that both files mention the address (see
+   [Testing, Screenshots & CI](testing-and-ci.md)).
