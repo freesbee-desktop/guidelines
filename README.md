@@ -24,6 +24,9 @@ stay next to their code (for example in `freesbee/docs/`).
   (`pt_BR`), and offline `F1` Help pages.
 
 ### Building official apps
+- [Code Style](code-style.md) — Qt's conventions for C++ and QML,
+  `clang-format` and `clang-tidy` configs, commit messages, and how to adopt
+  them in a repository.
 - [Architecture & Build](architecture.md) — `Freesbee.UI`, CMake, `qmllint`,
   AOT QML, `.desktop` files, standard CLI flags, and licensing (apps stay
   BSD-2-Clause, even when they link a GPL library).

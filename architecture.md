@@ -39,7 +39,7 @@ maintain across separate repositories.
 ├── freesbee-<app>.desktop
 ├── assets/icons/
 │   └── freesbee-<app>.svg
-├── src/                        # C++17 core, backend, Qt/QML bridge, main.cpp
+├── src/                        # C++20 core, backend, Qt/QML bridge, main.cpp
 ├── qml/                        # Freesbee.UI views (Main.qml, AboutDialog.qml, ...)
 ├── translations/               # CMakeLists.txt + freesbee-<app>_pt_BR.ts
 ├── docs/
@@ -86,8 +86,12 @@ Every official app keeps Freesbee's licence: its own code is
 
 ## CMake and Qt 6 conventions
 
-- **Toolchain:** CMake 3.21+, Ninja, C++17 (`CMAKE_CXX_STANDARD_REQUIRED ON`,
-  `CMAKE_CXX_EXTENSIONS OFF`), Qt 6.5+.
+- **Toolchain:** CMake 3.21+, Ninja, C++20 (`CMAKE_CXX_STANDARD 20`,
+  `CMAKE_CXX_STANDARD_REQUIRED ON`, `CMAKE_CXX_EXTENSIONS OFF`), Qt 6.5+.
+  FreesbeeUI declares `cxx_std_20` as a public compile feature, so an app that
+  links it builds as C++20 at least; the C++ standard is part of FreesbeeUI's
+  public contract. What C++20 to use and what to avoid is in
+  [Code Style](code-style.md#language).
 - **Qt policies:** always enable `QTP0004 NEW` and `QTP0005 NEW` when known.
 - **Single version source of truth:** set `project(freesbee-<app> VERSION X.Y.Z ...)`
   in `CMakeLists.txt` and pass it into C++ via `target_compile_definitions`

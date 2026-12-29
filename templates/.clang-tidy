@@ -1,0 +1,21 @@
+# Freesbee's clang-tidy checks: the bug-finding and performance groups, a few
+# modernizations that are always right, nothing about taste. Copy it to the
+# root of each repository as .clang-tidy. See code-style.md.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-signed-bitwise,
+  performance-*,
+  -performance-enum-size,
+  modernize-use-override,
+  modernize-use-nullptr,
+  modernize-use-equals-default,
+  modernize-use-equals-delete,
+  modernize-make-unique,
+  google-explicit-constructor,
+  readability-container-size-empty,
+  misc-unused-using-decls
+# Only the repository's own code, not Qt, Mahina or fetched dependencies.
+HeaderFilterRegex: '^.*/(src|tests|shell|apps|helper)/.*'
