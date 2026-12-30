@@ -49,28 +49,87 @@ Mahina bundles three fonts registered by `Freesbee::prepareEngine()`:
 Never use emoji as UI icons — FreeBSD installs may not have a color emoji font
 and will render empty boxes. Use Phosphor glyphs from `Icons.*`.
 
+Glyphs come in six sizes, one job each. Give `Icon { size }` a token, never a
+number; CI rejects any other size.
+
+| Token | Size | Job |
+|---|---|---|
+| `FreesbeeTheme.iconXs` | 12 | Badges, breadcrumb separators |
+| `FreesbeeTheme.iconSm` | 16 | Menus, lists, sidebars, the bar's status |
+| `FreesbeeTheme.iconMd` | 20 | Buttons, title bar buttons |
+| `FreesbeeTheme.iconLg` | 24 | Toolbars, empty states |
+| `FreesbeeTheme.iconXl` | 32 | Dialogs, headers |
+| `FreesbeeTheme.iconHero` | 40 | An empty page's one big glyph |
+
+The weight is Phosphor Regular everywhere, the window's title bar included.
+
 ## App icons
 
 Official Freesbee apps share one icon grammar so the app grid and taskbar look
-cohesive:
+cohesive. Draw on the 64-unit grid below, then check the icon with
+[`icon-lint.py`](templates/icon-lint.py).
 
-- **Format:** SVG, `viewBox="0 0 64 64"`.
-- **Shape:** rounded square tile `<rect width="64" height="64" rx="16" .../>`
-  (25% corner radius).
-- **Palette:** `#1B3552` tile background, `#14283D` for subtle recessed inner
-  surfaces when needed, `#FFFFFF` for primary geometric strokes/shapes, and
-  `#F5B700` (honey) for the focal accent.
+- **Format:** SVG, `viewBox="0 0 64 64"`, flat shapes: no gradients, filters
+  or embedded images.
+- **Plate:** the first shape is the full plate,
+  `<rect width="64" height="64" rx="16" fill="#1B3552"/>` (25% corner
+  radius), edge to edge. The shell adds the dark-mode rim; don't draw one.
+- **Palette:** five colours and no others.
+
+  | Hex | Name | Use |
+  |---|---|---|
+  | `#1B3552` | Plate | The plate |
+  | `#14283D` | Inset | Recessed inner surfaces: a screen, a well |
+  | `#FFFFFF` | White | The glyph's outlines and shapes |
+  | `#EEF1F4` | Paper | Sheets and pages, a step softer than white |
+  | `#F5B700` | Honey | The focal accent |
+
 - **One accent:** each icon has a single honey element, the part that says
   what the app is about (the calculator's display, the folder's tab, the
-  terminal's cursor). With the same tile and white shapes on every app, that
-  accent is what keeps the set cohesive and each icon recognizable.
-- **Clarity:** simple geometric shapes with 3–5 px strokes that remain legible
-  at both 192 px and 24–32 px on light (`#F5F5F2`) and dark (`#0E1A27`)
-  backgrounds.
+  terminal's cursor), and it is at most a third of the glyph. With the same
+  plate and white shapes on every app, that accent is what keeps the set
+  cohesive and each icon recognizable.
+- **Keylines:** the glyph fills the keyline that matches its shape, centred
+  on the plate:
+
+  | Shape | Keyline |
+  |---|---|
+  | Square | 40 × 40 |
+  | Circle | 44 × 44 |
+  | Landscape | 44 × 36 |
+  | Portrait | 36 × 44 |
+
+  A wide glyph drawn in the square keyline looks small next to the others; a
+  glyph past its keyline crowds the plate's corners.
+- **Strokes:** 3 for outlines, 2 for inner detail, with round joins and
+  corners of 2. Nothing thinner: it disappears at 24 px.
+- **Ink:** the glyph covers 15–30% of the plate. Less reads as an empty tile,
+  more as a solid block. A big filled shape (a page, a screen) gives some
+  back with an inset or a cut-out.
+- **Clarity:** legible at both 192 px and 24–32 px, on light (`#F5F5F2`) and
+  dark (`#0E1A27`) backgrounds.
 - **Symbolic icon (optional, for tray/panel use):** `viewBox="0 0 24 24"`,
   monochrome using `currentColor`.
 - **Location:** `assets/icons/freesbee-<app>.svg` (installed to
-  `share/icons/hicolor/scalable/apps/`).
+  `share/icons/hicolor/scalable/apps/`). The `freesbee-` name is what tells
+  the shell the icon has its own plate; any other app's icon is set on a
+  neutral one.
+
+### Checking icons
+
+Copy [`templates/icon-lint.py`](templates/icon-lint.py) unchanged to
+`tools/icon-lint.py` and run it in CI, after the build:
+
+```sh
+python3 tools/icon-lint.py assets/icons
+```
+
+- **Errors** fail the run: the viewBox, the plate, the palette, gradients.
+- **Warnings** report the drawing rules: strokes, keylines, ink and honey.
+  They become errors with `--strict`, once the icon is redrawn on the grid.
+- The drawing rules are measured on a 256 px render, so the job needs
+  `rsvg-convert` (`pkg install librsvg2-rust`; `librsvg2-bin` on Ubuntu) or
+  ImageMagick. Without either they are skipped, with a note.
 
 ## Window and layout patterns
 

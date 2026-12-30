@@ -76,5 +76,7 @@ screenshots.
   3. `ctest --test-dir build --output-on-failure`
   4. `cmake --build build --target freesbee-<app>_qmllint`
   5. `sh tools/ci/smoke.sh build shots`
+  6. `python3 tools/icon-lint.py assets/icons` (with `librsvg2-rust`
+     installed; see [App icons](design.md#checking-icons))
 - Upload `shots/` as a workflow artifact (`if: always()`) so visual regressions
   can be inspected directly from CI runs.
