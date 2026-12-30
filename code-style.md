@@ -27,7 +27,7 @@ to the root of each repository unchanged; a change starts here.
 - **Use one version.** Formatting changes slightly between clang-format
   releases, so CI and developers use the same one. It is pinned in the CI
   snippet below; install the same locally with
-  `pip install clang-format==<version>`.
+  `pipx install clang-format==<version>`.
 - **Tables stay aligned by hand.** Demo data and lookup tables read better as
   columns; wrap them in `// clang-format off` and `// clang-format on`, and
   nothing else.
@@ -156,28 +156,60 @@ know, wrapped at 72 columns.
 
 ## Checking in CI
 
-The format check looks only at the lines a push or pull request changes, so
-old code never blocks new work. Run it in the Linux job:
+The checks run in a Linux job of their own, next to the FreeBSD one. The
+format check looks only at the lines a push or pull request changes, so old
+code never blocks new work. `clang-tidy` needs a configured build: it reads
+the compile database (`-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`), and the build
+makes the headers moc generates.
 
 ```yaml
-- name: Format
-  run: |
-    pip install clang-format==23.1.8
-    base=${{ github.event.pull_request.base.sha || github.event.before }}
-    git fetch --depth=1 origin "$base"
-    git clang-format --diff "$base" -- '*.cpp' '*.h'
+style:
+  name: Code style
+  runs-on: ubuntu-latest
+  timeout-minutes: 30
+
+  steps:
+    - uses: actions/checkout@v4
+
+    - name: Tools
+      run: pipx install clang-format==23.1.8 && pipx install clang-tidy==23.1.8
+
+    - name: Format
+      run: |
+        base=${{ github.event.pull_request.base.sha || github.event.before }}
+        case "$base" in
+          ""|0000000000000000000000000000000000000000) echo "No base commit to compare with"; exit 0 ;;
+        esac
+        git fetch --depth=1 origin "$base"
+        git clang-format --diff "$base" -- '*.cpp' '*.h'
+
+    - name: Qt
+      uses: jurplel/install-qt-action@v4
+      with:
+        version: "6.11.3"
+        cache: true
+
+    - name: Build
+      run: |
+        sudo apt-get update -q && sudo apt-get install -y -q ninja-build libgl1-mesa-dev libxkbcommon-dev
+        cmake -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+        cmake --build build
+
+    - name: Static checks
+      run: |
+        git ls-files 'src/*.cpp' 'tests/*.cpp' \
+          | xargs clang-tidy -p build --quiet --warnings-as-errors='*'
 ```
 
-`clang-tidy` needs the compile database of a configured build
-(`-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`):
-
-```yaml
-- name: Static checks
-  run: |
-    pip install clang-tidy==23.1.8
-    git ls-files 'src/*.cpp' 'tests/*.cpp' \
-      | xargs clang-tidy -p build --quiet --warnings-as-errors='*'
-```
+- **`pipx`, not `pip`**: the runner's system Python can refuse a plain
+  `pip install` (an externally managed environment, PEP 668); `pipx` gives
+  each tool its own environment and puts it on the `PATH`.
+- **No base commit** on a manual run (`workflow_dispatch`) or on a branch's
+  first push: there are no changed lines to check, so the step passes.
+- **Qt from install-qt-action**: Ubuntu's own Qt is older than the 6.5 the
+  apps need. Use the version FreeBSD's ports ship (`pkg query %v qt6-base`).
+- `git clang-format --diff` exits 1 when a line needs formatting, which fails
+  the job; its output is the change to make.
 
 [clazy](https://invent.kde.org/sdk/clazy), the Qt-aware analyzer, catches
 mistakes that clang-tidy cannot see: containers detached by accident,
