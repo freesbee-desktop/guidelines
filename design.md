@@ -121,12 +121,13 @@ Copy [`templates/icon-lint.py`](templates/icon-lint.py) unchanged to
 `tools/icon-lint.py` and run it in CI, after the build:
 
 ```sh
-python3 tools/icon-lint.py assets/icons
+python3 tools/icon-lint.py --strict assets/icons
 ```
 
-- **Errors** fail the run: the viewBox, the plate, the palette, gradients.
-- **Warnings** report the drawing rules: strokes, keylines, ink and honey.
-  They become errors with `--strict`, once the icon is redrawn on the grid.
+- **`--strict`**, as every repo runs it, fails on any broken rule.
+- **Without it**, only the viewBox, the plate, the palette and gradients
+  fail; the drawing rules (strokes, keylines, ink and honey) are warnings.
+  That is for an icon still being drawn.
 - The drawing rules are measured on a 256 px render, so the job needs
   `rsvg-convert` (`pkg install librsvg2-rust`; `librsvg2-bin` on Ubuntu) or
   ImageMagick. Without either they are skipped, with a note.
