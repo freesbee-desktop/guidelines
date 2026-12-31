@@ -180,7 +180,7 @@ player, a call's ringtone.
   names.
 
 **Who plays sounds today.** The shell plays notifications, the volume, the
-charger and the low battery, following the sound effects switch and Do Not
+charger, USB devices plugged in and taken out, and the low battery, following the sound effects switch and Do Not
 Disturb, which silences everything but the low battery. GTK apps use Nectar
 through libcanberra (`freesbee-gtk-settings` selects it). A Freesbee app has
 no way to play a sound of its own yet: until one comes
