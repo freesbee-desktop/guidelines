@@ -187,8 +187,8 @@ selects it). A Freesbee app plays a sound with
 `Freesbee::playSound("screen-capture")` (`freesbee/sound.h`), which asks the
 shell over D-Bus (`org.freesbee.Shell.Sounds.Play`); the shell's own sounds
 are refused. An event that also posts a notification plays its sound through
-the notification (`sound-name`), or sets `suppress-sound` there when it plays
-one itself, so it sounds once.
+the notification (`sound-name`), not besides it: it sounds once, and any
+notification server plays at least its own sound.
 
 **Changing Nectar or adding a sound.** Every sound is synthesised by
 [`tools/sound-theme.py`](https://github.com/freesbee-desktop/freesbee/blob/main/tools/sound-theme.py)
