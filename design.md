@@ -179,12 +179,14 @@ player, a call's ringtone.
 - `sound-file` is ignored: a notification can't make the shell read a file it
   names.
 
-**Playing a sound from a Freesbee app** comes with the shell's sound player,
-with the **Play sound effects** switch and Do Not Disturb that it follows
-([#54](https://github.com/freesbee-desktop/freesbee/issues/54)), along with
-`freesbee-gtk-settings` selecting Nectar for GTK apps. Until then the theme is
-installed but nothing selects or plays it, and Freesbee apps don't play
-sounds.
+**Who plays sounds today.** The shell plays notifications, the volume, the
+charger and the low battery, following the sound effects switch and Do Not
+Disturb, which silences everything but the low battery. GTK apps use Nectar
+through libcanberra (`freesbee-gtk-settings` selects it). A Freesbee app has
+no way to play a sound of its own yet: until one comes
+([#54](https://github.com/freesbee-desktop/freesbee/issues/54)), it makes a
+sound by posting a notification, with `sound-name` when another sound fits
+better.
 
 **Changing Nectar or adding a sound.** Every sound is synthesised by
 [`tools/sound-theme.py`](https://github.com/freesbee-desktop/freesbee/blob/main/tools/sound-theme.py)
