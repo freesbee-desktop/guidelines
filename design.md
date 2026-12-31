@@ -180,13 +180,15 @@ player, a call's ringtone.
   names.
 
 **Who plays sounds today.** The shell plays notifications, the volume, the
-charger, USB devices plugged in and taken out, and the low battery, following the sound effects switch and Do Not
-Disturb, which silences everything but the low battery. GTK apps use Nectar
-through libcanberra (`freesbee-gtk-settings` selects it). A Freesbee app has
-no way to play a sound of its own yet: until one comes
-([#54](https://github.com/freesbee-desktop/freesbee/issues/54)), it makes a
-sound by posting a notification, with `sound-name` when another sound fits
-better.
+charger, USB devices plugged in and taken out, and the low battery, following
+the sound effects switch and Do Not Disturb, which silences everything but the
+low battery. GTK apps use Nectar through libcanberra (`freesbee-gtk-settings`
+selects it). A Freesbee app plays a sound with
+`Freesbee::playSound("screen-capture")` (`freesbee/sound.h`), which asks the
+shell over D-Bus (`org.freesbee.Shell.Sounds.Play`); the shell's own sounds
+are refused. An event that also posts a notification plays its sound through
+the notification (`sound-name`), or sets `suppress-sound` there when it plays
+one itself, so it sounds once.
 
 **Changing Nectar or adding a sound.** Every sound is synthesised by
 [`tools/sound-theme.py`](https://github.com/freesbee-desktop/freesbee/blob/main/tools/sound-theme.py)
