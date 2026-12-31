@@ -16,8 +16,8 @@ stay next to their code (for example in `freesbee/docs/`).
 ## Contents
 
 ### Foundations
-- [Design & Interface (HIG)](design.md) — colors, typography, icons, window
-  patterns, dialogs, and UI tone.
+- [Design & Interface (HIG)](design.md) — colors, typography, icons, sounds,
+  window patterns, dialogs, and UI tone.
 - [Security](security.md) — safe-by-default rules for QML, networking, local
   files, processes, and reporting vulnerabilities.
 - [Translations & Help](i18n-and-help.md) — `qsTr()`/`tr()`, Qt Linguist

@@ -134,6 +134,78 @@ python3 tools/icon-lint.py --strict assets/icons
   `rsvg-convert` (`pkg install librsvg2-rust`; `librsvg2-bin` on Ubuntu) or
   ImageMagick. Without either they are skipped, with a note.
 
+## Sounds
+
+Freesbee's sounds are the **Nectar** sound theme, installed to
+`share/sounds/nectar` over the freedesktop theme. A desktop that makes few
+sounds is heard when it matters, so sound is for what happens out of sight or
+needs attention, not for what the person just did.
+
+**When an app makes a sound:**
+
+- **Yes:** a message arrived, a long task finished while the window was in the
+  background, an action was refused (the bell).
+- **No:** a click, a menu, opening or closing a window, switching a tab, an
+  ordinary success the person is looking at, any hover.
+- **Never information only by sound:** everything that sounds is also shown,
+  because some people work with the sound off, or can't hear it.
+
+**Ask by name, not by file.** An app asks for a sound from the theme by its
+freedesktop name, and ships no sound files for system events.
+
+| Name | For |
+|---|---|
+| `message-new-instant` | A message or a notification arrived |
+| `dialog-warning` | Something needs attention now |
+| `dialog-error` | Something failed |
+| `bell` | An action was refused (`bell-terminal` and `bell-window-system` find it) |
+| `complete` | A long task finished (`complete-download`, `complete-copy` find it) |
+| `trash-empty` | The Trash was emptied |
+| `screen-capture` | A screenshot was taken |
+
+A name falls back by dropping its last part, so `complete-download` plays
+`complete` until the theme has one of its own. Use the most specific name
+that is true. The volume, the low battery, devices and the charger, locking,
+login and logout are the shell's to play, not an app's.
+
+An app brings its own sounds only when they are its content: a game, a music
+player, a call's ringtone.
+
+**Notifications.** A notification plays `message-new-instant`, and
+`dialog-warning` when it is critical.
+
+- To play another sound, set the `sound-name` hint to a name from the theme.
+- For a silent notification, set `suppress-sound`.
+- `sound-file` is ignored: a notification can't make the shell read a file it
+  names.
+
+**Playing a sound from a Freesbee app** comes with the shell's sound player,
+with the **Play sound effects** switch and Do Not Disturb that it follows
+([#54](https://github.com/freesbee-desktop/freesbee/issues/54)), along with
+`freesbee-gtk-settings` selecting Nectar for GTK apps. Until then the theme is
+installed but nothing selects or plays it, and Freesbee apps don't play
+sounds.
+
+**Changing Nectar or adding a sound.** Every sound is synthesised by
+[`tools/sound-theme.py`](https://github.com/freesbee-desktop/freesbee/blob/main/tools/sound-theme.py)
+from Python's standard library. Never add a recording, or a sound taken or
+imitated from another system. Edit the generator, run it, listen, and commit
+it together with the `.oga` files it writes. The rules keep the set one family:
+
+- **Notes:** F major pentatonic (F G A C D), nothing below C4, which laptop
+  speakers don't play. The generator refuses both.
+- **Materials:** wood for everyday sounds, glass for what asks for attention.
+- **Direction:** up for something arriving or going well, down for a warning
+  or for something leaving.
+- **Length:** frequent sounds are heard for 0.4 s at most, attention sounds
+  for about 0.8 s; every file fades fully to silence.
+- **Loudness:** matched on the loudest 100 ms, not on the peak. Everyday
+  sounds at −19 dB, attention sounds 2 dB above, no peak above −8 dBFS. The
+  generator prints these for each sound.
+- **Hearing it:** `python3 tools/sound-theme.py --listen <dir>` writes WAVs
+  and the whole sequence. Listen at a low volume, on headphones and on a
+  laptop speaker, and next to the sounds around it.
+
 ## Window and layout patterns
 
 - **Base window:** always use `FreesbeeWindow` as the root window. Set `width`,
