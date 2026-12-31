@@ -14,7 +14,7 @@ read from `Theme` (applied by `FreesbeeWindow` via `FreesbeeTheme.apply()`).
 | Token | Hex | Use |
 |---|---|---|
 | `FreesbeeTheme.navy` | `#14283D` | Primary accent in light mode, dark icon layers |
-| App tile navy | `#1B3552` | Official app icon tile background (separates cleanly on `#0E1A27`) |
+| App tile navy | `#1B3552` | Official app icon tile background; the shell shows it as `#24456B` in dark mode (`FreesbeeTheme.plate`) |
 | `FreesbeeTheme.honey` | `#F5B700` | Primary accent in dark mode, highlights, cursors, active indicators |
 | `FreesbeeTheme.coral` | `#E5533D` | Brand accent / destructive emphasis |
 | `FreesbeeTheme.offWhite` | `#F5F5F2` | Light-mode background and dark-mode ink |
@@ -73,7 +73,9 @@ cohesive. Draw on the 64-unit grid below, then check the icon with
   or embedded images.
 - **Plate:** the first shape is the full plate,
   `<rect width="64" height="64" rx="16" fill="#1B3552"/>` (25% corner
-  radius), edge to edge. The shell adds the dark-mode rim; don't draw one.
+  radius), edge to edge. In dark mode the shell draws the plate a step
+  lighter (`#24456B`, `FreesbeeTheme.plate`) and adds a rim; draw neither,
+  and draw the plate with exactly `#1B3552`, which is what it replaces.
 - **Palette:** five colours and no others.
 
   | Hex | Name | Use |
